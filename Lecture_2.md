@@ -11,51 +11,57 @@ Get Textbook?
 
 Bugs exist even if you cannot tell from the output.
 
+### Example 1
+
+![example](./static/02-example.png)
+In this example, you may say the bug is "i starts with 1" or "when the first element of x is 0, then count is less than expected".
+
+While, the first statement above is talking about "fault", the second statement is talking about "failure". So, let's introduce some terminologies of this course. (Don't simply use "bug" to describe the problem in software testing.)
+
 ## Terminology
 
 - **Fault**: static defect in the code
-- **Error**: incorrect internal state caused by a fault
+- **Error**: incorrect internal **state** caused by a fault
 - **Failure**: observed behavior ≠ expected behavior
 
-**Status**: value of all variables and program counter (PC)
+The **state** in the definition of **error** means: value of all variables and program counter (PC)
 
-### Example
+### Example 2
 
-```java
-double avg(double[] nums) {
-  int n = nums.length; double sum = 0; int i = 0;
-  while (i<n)
-    sum = sum + nums[i];
-    i = i + 1;
-  double avg = sum / n;
-  return avg;
-}
-```
+Identify the fault, error, and failure of the following program:
+
+![example 2](./static/02-example_2.png)
 
 #### Faults
 
 There are 2 faults in the code above:
 
-1. Parenthesis
-2. n == 0
+1. Missing curly braces
+2. Does not consider n == 0 case
+
+Note: If we don't put braces back, and input an empty array, the program will **unexpectedly** end normally, but this doesn't mean the program has only 1 fault. The fault still exists, it's just not reflected in the result.
 
 #### Errors
 
-1. If input is not an empty array, the value of `i` is wrong, and PC never goes down.
-2. If input is an empty array, the value of `avg` is wrong.
+1. Due to the missing-curly-braces fault, if input is not an empty array, the value of `i` is wrong (never increments), and PC never goes down.
+2. Due to the not-consider-n-is-zero fault, if input is an empty array, the value of `avg` is wrong (assuming we have already fixed the missing-curly-braces fault).
 
 #### Failure
 
 1. Due to missing braces, the program never ends (if input is not empty)
-2. If input is empty, actually, it can generate correct answer (unexpectedly, thanks to missing braces)
+2. If input is empty, and assume we add the missing braces back, then it will encounter "divide by zero" and crash!
+
+### Why is terminology important
+
+![why is terminology important](./static/02-why_terminology_important.png)
 
 ### QA
 
-Is there any failure without fault or error? Short answer, yes. But it's in another level. Not covered in this class.
+Is there any failure without fault or error? -> Short answer, yes. But it's in another level. Out of the scope of this class.
 
 ## Severe result due to failures caused by software fault
 
-See slides.
+Read slides.
 
 ## Tests
 
@@ -71,7 +77,7 @@ It consists of:
 
 ### Why some "well-tested" software fails
 
-A software is well-tested if it can answer these questions:
+A software is well-tested if it can answer these questions (if they fail, it means they cannot answer some of these questions):
 
 - Are the tests effective for finding faults?
 - Can testing guarantee the absence of failures?
@@ -88,24 +94,38 @@ A software is well-tested if it can answer these questions:
 This is called RIPR model.
 
 ![RIPR model](./static/02-ripr_model.png)
+Only when there is an overlap between observed final program state and incorrect final state, can we find out fault/failure with out test case.
+
+In the following example, [0, 2, 7] is a effective test, because it reaches fault, infects program state, as propagates to the final program state, and the observed final state has overlap with incorrect final state, so that the fault can be revealed by oracles.
+
+#### Example 3
+
+![example 3](./static/02-example_3.png)
+How do you test this program?
+
+-> Common answer: test a bunch of common cases and test edge cases.
+
+It is a good start, but not end.
 
 ### How to know is a software well-tested?
 
-Testers use **coverage criteria** to measure how well-tested software is. e.g. path/line/statement/branch/condition coverage
+Testers use **coverage criteria** to measure how well-tested software is.
+
+There are hundreds of coverage criteria, like path/line/statement/branch/condition/... coverage
 
 #### Pros and cons of converge criteria
 
 ![pros](./static/02-coverage_criteria_pros.png)
 ![cons](./static/02-coverage_criteria_cons.png)
-So, this course is not designed based on coverage criteria.
 
-This coursed will be based on Model-driven test design (MDTD).
+- *“We cannot solve our problems with the same thinking that we used when we created them”* -- Albert Einstein (?) -- Yogi Bera (?)
+- *“It is difficult to create effective tests if we only look at code. We need a higher level of abstraction”* -- Offutt and Ammann
+
+So, this course is not designed based on coverage criteria. It will be based on ***model-driven test design (MDTD)***.
 
 ### How to create effective tests?
 
-Common answer: a bunch of common cases and edge cases.
-
-It is a good start, but not end.
+Steps of creating MDTD:
 
 1. Model into **control flow graph** (how to create a graph will be covered in the future)
 2. Look at **all pairs of edges**
@@ -121,7 +141,15 @@ It is a good start, but not end.
 
 ## Levels of test thinking
 
-Read slides.
+![level 0 thinking](./static/02-level_0.png)
+![level 1 thinking](./static/02-level_1.png)
+![level 2 thinking](./static/02-level_2.png)
+![level 3 thinking](./static/02-level_3.png)
+![level 4 thinking](./static/02-level_4.png)
+
+## Summary
+
+![summary](./static/02-summary.png)
 
 ## Next
 
