@@ -44,6 +44,10 @@ Other than testing, there are other methods to analyze the correctness of a prog
 - Formal verification
 - ...
 
+### Call back
+
+The problem of the example is that: -> when x is greater than 0, while y is 0, then `findQuotient` will never ends.
+
 ## Software testing
 
 ![software testing](./static/01-software_testing.png)
@@ -53,4 +57,3 @@ Other than testing, there are other methods to analyze the correctness of a prog
 ![course organization](./static/01-course_organization.png)
 
 *Read slides for details of these themes.
-
