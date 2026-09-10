@@ -1,4 +1,4 @@
-# Lecture 3 - Test Automation
+# Lecture 3 - Test Automation & ISP
 
 Textbook: Introduction to software testing (but it)
 
@@ -14,7 +14,7 @@ Take away: *You can use any programming environment you want in CS 5154*
 
 ### Why JUnit
 
-- JUnit is open source: (https://junit.org)
+- JUnit is open source: [website](https://junit.org)
 - JUnit is widely used
 - JUnit can be used
   - with standalone Java programs
@@ -117,3 +117,44 @@ Where are the `.jar` files now? -> They are written in `pom.xml` dependencies. R
 ```
 
 Take-away: in maven, everything is configurable.
+
+## ISP
+
+Why ISP? Consider `int threeAverage(int a, int b, int c) { return (a + b + c) / 3; }`. If we want to test all inputs, we need $2^{32} * 2^{32} * 2^{32} = 2^{96}$ inputs!
+
+It is not about `how many inputs can we method on`, but `how many inputs should we method on`
+
+## How model-driven test design can help
+
+## Why ISP
+
+It tells you:
+
+- how to choose those inputs more systematically
+- ...
+- ...
+
+### 3 key concepts
+
+1. Input domain: the set of all three integers (take example above)
+2. Input parameters: a, b, and c
+3. Input domain modeling
+
+### Activities of input domain modeling
+
+1. Partition the input domain
+2. Choose at least one value ofr each block
+3. Combine values across various parameters
+
+***Devils are always in details***
+
+e.g.
+
+- Program: `void foo(String char)` // "char" is a letter
+- Input domain: letters of alphabet
+- Partitioning characteristic:
+  - Block 1: ...
+  - Block 2: ...
+  - Block 3: ...
+
+Partition based on marks, vowels, encoding...
