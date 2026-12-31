@@ -64,47 +64,46 @@ In this example (note, it is not the `triang` example)
 It needs only 3 tests to fullfil this criteria. But it doesn't say you can only use 3 tests, of course, you can use more tests.
 
 - Pro: it is very efficient.
-- Cons: it may miss the combination that may lead to fault.
+- Cons: it misses a lot of combinations, and some of them may lead to faults.
 
-### PWC
+### Pair-Wise Coverage (PWC) Criterion
 
-![alt text](image-24.png)
+![PWC](./static/06-pwc.png)
 
-![alt text](image-25.png)
+![PWC example](./static/06-pwc_example.png)
 > '-' means "doesn't care its value"
 
-PWC asks us to write more tests, but it still doesn't reach 64. So, it still may miss some combinations, e.g. (A, 2, y). But you must miss some combinations if you don't want to test all combinations.
+PWC asks us to write more tests, but it is still less than ACoC. So, it still may miss some combinations, e.g. (A, 2, y). But it is unavoidable to miss some if you don't want your tests to be too expensive.
 
-### TWC
+### t-Wise Coverage (TWC) Criterion
 
-(TWC doesn't necessary be better than PWC)
-![alt text](image-26.png)
+![TWC](./static/06-twc.png)
+When t is 2, TWC is PWC. When t is 1, TWC is ECC. But we usually think t >= 2. When t is number of characters, TWC is ACoC.
 
-![alt text](image-27.png)
+TWC subsumes PWC (t >= 2), but TWC doesn't necessary be better than PWC.
+![TWC questions](./static/06-twc_questions.png)
 
-### BCC
+### Base Choice Coverage (BCC) Criterion
 
-This requires domain knowledge
-![alt text](image-28.png)
+The ISP criteria that we saw so far are mindless. But starting from BCC, these CCs require domain knowledge:
 
-![alt text](image-29.png)
+![BCC](./static/06-bcc.png)
+![BCC example](./static/06-bcc_example.png)
 
 It will still miss (A, 2, y). It is useful, because if you know (A, 2, y) may reveal fault, you can choose (A, 2, y) as base choice.
 
-### MBCC
+### Multiple Base Choice Coverage (MBCC) Criterion
 
-You can also use multiple base choices.
-![alt text](image-30.png)
+You can also use multiple base choices. That is: choose more base choice blocks:
+![MBCC](./static/06-mbcc.png)
 
 ### Recap
 
-![alt text](image-31.png)
+![subsumption question](./static/06-subsumption_question.png)
 
 TWC -> PWC
 MBCC -> BCC
-ACoC -> All other
-All other -> ECC
+ACoC -> All other CCs
+All other CCs -> ECC
 
-![alt text](image-32.png)
-
-
+![subsumption answer](./static/06-subsumption_answer.png)
