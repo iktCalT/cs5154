@@ -1,5 +1,7 @@
 # Lecture 6 - Coverage Criteria and Input Space Partitioning
 
+[Slides](./slides/04-3-ISP_Criteria.pdf)
+
 ![test requirement intro](./static/06-test_requirement_intro.png)
 
 There are $2^6$ input combinations, however, for branch coverage, we only have **$2*6$ test requirements (TRs)**, moreover, to achieve coverage, we need no greater **2*6** tests, because one test can cover multiple test requirements.
